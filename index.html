@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Interactif</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+
+    <header>
+        <img src="DSC_3790.JPG" alt="FARHAT YOUSSEF" class="profile-pic">
+        <h1>FARHAT YOUSSEF</h1>
+        <p>Étudiant</p>
+        <div class="contact-info">
+            <a href="mailto:yousseffarhat5002@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+            <a href="https://www.linkedin.com/in/youssef-farhat-981963407/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com/your-username" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+        </div>
+        <nav>
+            <a href="#about">À propos</a>
+            <a href="#education">Formation</a>
+            <a href="#skills">Compétences</a>
+            <a href="#projets-section">Projets</a>
+            <a href="#contact-section">Contact</a>
+       </nav>
+    </header>
+
+    <section id="about">
+        <h2>À propos</h2>
+        <p>Étudiant passionné par l'informatique Mon objectif est de consolider mes bases en ingénierie logicielle et en gestion de bases de données. Passionné par la résolution de problèmes complexes, je souhaite évoluer vers le métier de développeur Full-Stack tout en explorant les opportunités offertes par les plateformes de travail en ligne pour acquérir une expérience professionnelle solide.</p>
+
+    </section>
+
+    <section id="skills">
+        <h2>Compétences</h2>
+        <div class="skill">
+            <span>C /C++ / SFML</span>
+            <div class="progress-bar"><div class="progress" data-width="90%"></div></div>
+        </div>
+        <div class="skill">
+            <span>HTML5 / CSS</span>
+            <div class="progress-bar"><div class="progress" data-width="95%"></div></div>
+        </div>
+        <div class="skill">
+            <span>JavaScript</span>
+            <div class="progress-bar"><div class="progress" data-width="80%"></div></div>
+        </div>
+        <div class="skill">
+            <span>Python</span>
+            <div class="progress-bar"><div class="progress" data-width="80%"></div></div>
+        </div>
+        <div class="skill">
+            <span>React-JS</span>
+            <div class="progress-bar"><div class="progress" data-width="70%"></div></div>
+        </div>
+        <div class="skill">
+            <span>SQL</span>
+            <div class="progress-bar"><div class="progress" data-width="60%"></div></div>
+        </div>
+    </section>
+
+    <section id="education">
+        <h2>Formation</h2>
+        <div class="accordion">
+            <div class="acc-item">
+                <div class="acc-header">
+                    <span>Licence SMI - Faculté des Sciences Samlalia</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="acc-body">
+                    <p><strong>Années :</strong> 2024 - 2027 (Prévu)</p>
+                    <p><strong>Modules clés :</strong> Algorithmique, Structures de données, POO (C++), Bases de données SQL, Systèmes d'exploitation.</p>
+                </div>
+            </div>
+            <div class="acc-item">
+                <div class="acc-header">
+                    <span>Baccalauréat Sciences Physiques</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="acc-body">
+                    <p><strong>Année :</strong> 2024 | <strong>Mention :</strong> Bien</p>
+                    <p>Lycée assou oubasslam.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projets-section">
+        <h2 style="text-align: center; margin-bottom: 25px;">Mes Projets</h2>
+        <div id="react-projects-root"></div>
+    </section>
+
+    <section id="contact-section">
+        <div id="react-contact-root"></div>
+    </section>
+
+    <script src="script.js"></script>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        const ProjectCard = ({ title, tech, desc }) => (
+            <div className="project-card">
+                <div>
+                    <h3>{title}</h3>
+                    <span className="project-tech" style={{color: '#3498db', fontWeight: 'bold', fontSize: '0.9rem'}}>{tech}</span>
+                    <p className="project-desc" style={{fontSize: '0.95rem', marginTop: '10px'}}>{desc}</p>
+                </div>
+                <div style={{marginTop: '15px', textAlign: 'right'}}>
+                    <i className="fas fa-external-link-alt" style={{color: '#bdc3c7'}}></i>
+                </div>
+            </div>
+        );
+
+        const AppProjects = () => {
+            const myProjects = [
+                { title: "Zombie Escape", tech: "C++, SFML", desc: "Jeu 2D de survie avec gestion des collisions et textures SFML." },
+                { title: "Système de Gestion", tech: "MySQL, JS", desc: "Plateforme interactive pour la gestion des notes et des absences." },
+                { title: "Fitzon-Club", tech: "HTML, CSS, JS", desc: "Site web moderne pour un club de fitness avec design responsive." },
+                { title: "Restaurant", tech: "HTML, CSS, JS", desc: "Interface de commande en ligne avec menu dynamique." }
+            ];
+            return (
+                <div id="react-projects-root-grid">
+                    {myProjects.map((p, i) => <ProjectCard key={i} {...p} />)}
+                </div>
+            );
+        };
+
+        const ContactForm = () => {
+            const [msg, setMsg] = useState("");
+            const [errors, setErrors] = useState({}); 
+
+            const validate = (e) => {
+                e.preventDefault();
+                const fd = new FormData(e.target);
+                const data = Object.fromEntries(fd.entries());
+                let newErrors = {};
+
+                if (!data.nom.trim()) newErrors.nom = "Obligatoire";
+                if (!data.email.trim()) newErrors.email = "Obligatoire";
+                if (!data.message.trim()) newErrors.message = "Le message est vide";
+
+                setErrors(newErrors);
+
+                if (Object.keys(newErrors).length === 0) {
+                    setMsg("Succès: Message envoyé !");
+                    e.target.reset();
+                }
+            };
+
+            return (
+                <React.Fragment>
+                    <h2>Contact</h2>
+                    <form onSubmit={validate} className="contact-form" noValidate>
+                        <div className="input-group">
+                            <input name="nom" placeholder="Votre Nom" style={{ borderColor: errors.nom ? '#e74c3c' : '#ddd' }} />
+                            {errors.nom && <span className="error-text">{errors.nom}</span>}
+                        </div>
+                        <div className="input-group">
+                            <input name="email" placeholder="Votre Email" style={{ borderColor: errors.email ? '#e74c3c' : '#ddd' }} />
+                            {errors.email && <span className="error-text">{errors.email}</span>}
+                        </div>
+                        <div className="input-group">
+                            <textarea name="message" placeholder="Votre message..." rows="5" style={{ borderColor: errors.message ? '#e74c3c' : '#ddd' }}></textarea>
+                            {errors.message && <span className="error-text">{errors.message}</span>}
+                        </div>
+                        <button type="submit" className="btn-submit">Envoyer le Message</button>
+                    </form>
+                    {msg && <div style={{color: '#27ae60', marginTop: '15px', fontWeight: 'bold'}}>{msg}</div>}
+                </React.Fragment>
+            );
+        };
+
+        ReactDOM.createRoot(document.getElementById('react-projects-root')).render(<AppProjects />);
+        ReactDOM.createRoot(document.getElementById('react-contact-root')).render(<ContactForm />);
+    </script>
+</body>
+</html>
